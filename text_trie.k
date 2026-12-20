@@ -1,6 +1,6 @@
 namespace text_trie;
 import std;
-import .internal.core;
+import .internal.text_trie_core;
 
 struct Trie {
     node_count: i64      = 1,
@@ -21,7 +21,7 @@ fn trie_diagnostic(rc: i64) -> const u8[:] {
 fn walk_node(t: Trie, s: const u8[:]) -> i64 {
     var cur: i64 = 0;
     for i in s.len {
-        let nxt = core::find_edge(cur, s[i], t.e_from, t.e_ch, t.e_to, t.edge_count);
+        let nxt = text_trie_core::find_edge(cur, s[i], t.e_from, t.e_ch, t.e_to, t.edge_count);
         if nxt < 0 { return -1; }
         cur = nxt;
     }
@@ -29,7 +29,7 @@ fn walk_node(t: Trie, s: const u8[:]) -> i64 {
 }
 
 fn insert_word(t: Trie&, word: const u8[:]) -> i64 {
-    if !core::is_valid_ascii(word) { return 1; }
+    if !text_trie_core::is_valid_ascii(word) { return 1; }
     let existing = walk_node(t, word);
     if existing >= 0 && t.terminal[existing] {
         return 0;
@@ -38,7 +38,7 @@ fn insert_word(t: Trie&, word: const u8[:]) -> i64 {
     var cur:  i64 = 0;
     var need: i64 = 0;
     for i in word.len {
-        let nxt = core::find_edge(cur, word[i], t.e_from, t.e_ch, t.e_to, t.edge_count);
+        let nxt = text_trie_core::find_edge(cur, word[i], t.e_from, t.e_ch, t.e_to, t.edge_count);
         if nxt < 0 {
             need = word.len - i;
             break;
@@ -51,7 +51,7 @@ fn insert_word(t: Trie&, word: const u8[:]) -> i64 {
     cur = 0;
     t.sub_words[0] += 1;
     for i in word.len {
-        var nxt = core::find_edge(cur, word[i], t.e_from, t.e_ch, t.e_to, t.edge_count);
+        var nxt = text_trie_core::find_edge(cur, word[i], t.e_from, t.e_ch, t.e_to, t.edge_count);
         if nxt < 0 {
             nxt = t.node_count;
             t.node_count += 1;
@@ -69,7 +69,7 @@ fn insert_word(t: Trie&, word: const u8[:]) -> i64 {
 
 fn search_prefix(t: Trie, prefix: const u8[:], matches: i64&) -> i64 {
     matches = 0;
-    if !core::is_valid_ascii(prefix) { return 1; }
+    if !text_trie_core::is_valid_ascii(prefix) { return 1; }
     let node = walk_node(t, prefix);
     if node < 0 { matches = 0; return 0; }
     matches = t.sub_words[node];

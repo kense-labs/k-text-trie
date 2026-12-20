@@ -1,4 +1,4 @@
-namespace core;
+namespace text_trie_core;
 import std;
 
 fn is_valid_ascii(s: const u8[:]) -> bool {
