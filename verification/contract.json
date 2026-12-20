@@ -1,0 +1,8 @@
+{
+  "scope": "有界 ASCII 前缀树，维护节点边表、终结标记与子树词数统计，支持插入去重、精确查找与前缀匹配词数查询。",
+  "domain": "词典 {cat, car, cart, dog} 上查询空前缀、命中前缀、未命中前缀与非法控制字符前缀，核对精确计数与错误诊断。",
+  "mutant": [
+    "if node < 0 { matches = 0; return 0; }",
+    "if node <= 0 { matches = 0; return 0; }"
+  ]
+}
