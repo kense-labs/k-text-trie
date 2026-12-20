@@ -24,5 +24,11 @@ fn main() {
     var t2 = text_trie::Trie { .. };
     assert(text_trie::insert_word(t2, "kense") == 0);
     assert(text_trie::search_prefix(t2, "ken", cnt) == 0 && cnt == 1);
+
+    // 04: trie capacity exceeded
+    var tf = text_trie::Trie { .. };
+    let rc_cap = text_trie::insert_word(tf, "01234567890123456789012345678901234567890123456789012345678901234");
+    assert(rc_cap == 2 && text_trie::trie_diagnostic(rc_cap) == "trie capacity exceeded");
+    assert(text_trie::trie_diagnostic(0) == "ok");
     print("E2E OK");
 }
