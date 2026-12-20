@@ -1,6 +1,6 @@
 # k-text-trie
 
-K0036 · 前缀检索 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0036 · 前缀检索 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界 ASCII 前缀树，维护节点边表、终结标记与子树词数统计，支持插入去重、精确查找与前缀匹配词数查询。
 
@@ -11,7 +11,7 @@ K0036 · 前缀检索 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import text_trie;`：
 
 ```sh
-k add kense-labs/k-text-trie --version "^0.1.0"
+k add kense-labs/k-text-trie --version "^0.1.1"
 k lock
 k audit
 ```
